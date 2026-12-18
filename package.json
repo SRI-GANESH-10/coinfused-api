@@ -1,0 +1,31 @@
+{
+  "name": "coinfused-api",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/SRI-GANESH-10/coinfused-api#readme",
+  "bugs": {
+    "url": "https://github.com/SRI-GANESH-10/coinfused-api/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SRI-GANESH-10/coinfused-api.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --watch src/app.ts",
+    "typecheck": "tsc --noEmit",
+    "start": "node src/app.ts"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}
