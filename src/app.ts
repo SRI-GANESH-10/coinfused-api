@@ -1,9 +1,9 @@
 import express from 'express';
+import {healthRouter} from './routes/health.ts'
+import { coinRouter } from './routes/coin.ts';
 
 export const app = express();
 
-app.get('/health' , (req , res)=>{
-    res.json({
-        status: "ok",
-    })
-})
+app.use('/health' , healthRouter);
+app.use('/coins', coinRouter);
+
