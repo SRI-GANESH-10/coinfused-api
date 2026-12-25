@@ -24,6 +24,13 @@ const methodNotAllowed = (req: Request, res: Response) => {
     res.set('Allow', 'GET').status(405).json({ error: 'method not allowed' });
 };
 
+const echoMethod = (req:Request , res:Response) =>{
+    res.json({received:req.body})
+}
+
+coinRouter.post('/echo', echoMethod)
+
+
 coinRouter.route('/:id') 
     .all(checkId)
     .get(getCoin)
