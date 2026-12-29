@@ -3,10 +3,12 @@ import path from 'node:path';
 import {healthRouter} from './routes/health.ts'
 import { coinRouter } from './routes/coin.ts';
 import { logger } from './middleware/logger.ts';
+import { requestId } from './middleware/requestid.ts';
 
 export const app = express();
 
 app.use(logger)
+app.use(requestId)
 app.use(express.json({limit:'10kb'}))
 app.use('/health' , healthRouter);
 app.use('/coins', coinRouter);
