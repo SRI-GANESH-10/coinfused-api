@@ -4,6 +4,7 @@ import {healthRouter} from './routes/health.ts'
 import { coinRouter } from './routes/coin.ts';
 import { logger } from './middleware/logger.ts';
 import { requestId } from './middleware/requestid.ts';
+import { auth } from './middleware/auth.ts';
 
 export const app = express();
 
@@ -13,7 +14,7 @@ app.use(express.json({limit:'10kb'}))
 app.use('/health' , healthRouter);
 app.use('/coins', coinRouter);
 app.use('/uploads', express.static(path.join(import.meta.dirname, '../uploads')));
-
+app.use(auth)
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
     if (err.type === 'entity.too.large') return res.status(413).json({ message: 'Request body too large' });
     if (err.type === 'entity.parse.failed') return res.status(400).json({ message: 'Invalid JSON' });
