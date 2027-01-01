@@ -1,4 +1,5 @@
 import express, { type Request, type Response, type NextFunction } from 'express';
+import { validate, positiveInt, positiveNumber } from '../middleware/validate.ts';
 
 export const coinRouter = express.Router();
 
@@ -28,7 +29,7 @@ const echoMethod = (req:Request , res:Response) =>{
     res.json({received:req.body})
 }
 
-coinRouter.post('/echo', echoMethod)
+coinRouter.post('/echo', validate({ coinId: positiveInt, price: positiveNumber }), echoMethod)
 
 
 coinRouter.route('/:id') 
