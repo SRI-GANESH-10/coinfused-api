@@ -16,8 +16,10 @@ app.use('/coins', coinRouter);
 app.use('/uploads', express.static(path.join(import.meta.dirname, '../uploads')));
 app.use(auth)
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
+    if (res.headersSent) return next(err);
     if (err.type === 'entity.too.large') return res.status(413).json({ message: 'Request body too large' });
     if (err.type === 'entity.parse.failed') return res.status(400).json({ message: 'Invalid JSON' });
+    if (err.status >= 400 && err.status < 500) return res.status(err.status).json({ message: err.message });
     console.error(`[${req.id}]`, err);
     return res.status(500).json({ message: 'Internal Server Error', requestId: req.id });
 });

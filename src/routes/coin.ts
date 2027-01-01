@@ -12,7 +12,7 @@ const checkId = (req: Request, res: Response, next: NextFunction) => {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: 'bad id' });
     const coin = coins.find(c => c.id === id);
-    if (!coin) return res.status(404).json({ error: 'not found' });
+    if (!coin) throw Object.assign(new Error('Coin not found'), { status: 404 });
     res.locals.coin = coin;
     next();
 };
