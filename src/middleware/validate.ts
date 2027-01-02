@@ -27,3 +27,9 @@ export const positiveInt: Check = (value) =>
 
 export const positiveNumber: Check = (value) =>
     typeof value === 'number' && Number.isFinite(value) && value > 0 ? null : 'must be a number above 0';
+
+export const oneOf = (...allowed: string[]): Check => (value) =>
+    typeof value === 'string' && allowed.includes(value) ? null : `must be one of: ${allowed.join(', ')}`;
+
+export const optionalString: Check = (value) =>
+    value === undefined || value === null || typeof value === 'string' ? null : 'must be text';

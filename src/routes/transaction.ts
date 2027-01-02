@@ -1,14 +1,22 @@
 import express from 'express';
+import { validate, positiveInt, oneOf, optionalString } from '../middleware/validate.ts';
 
 export const transactionRouter = express.Router();
 
 // amount is in paise: ₹250 = 25000. userId matches the users in middleware/auth.ts
 const transactions = [
-    { id: 1, userId: 1, coinId: 1, type: 'buy', amount: 25000 },
-    { id: 2, userId: 1, coinId: 2, type: 'sell', amount: 120050 },
-    { id: 3, userId: 2, coinId: 1, type: 'buy', amount: 500000 },
-    { id: 4, userId: 2, coinId: 2, type: 'buy', amount: 9900 },
+    { id: 1, userId: 1, type: 'expense', category: 'food', amount: 25000, note: null },
+    { id: 2, userId: 1, type: 'income', category: 'salary', amount: 120050, note: null },
+    { id: 3, userId: 2, type: 'expense', category: 'rent', amount: 500000, note: null },
+    { id: 4, userId: 2, type: 'expense', category: 'food', amount: 9900, note: null },
 ];
+
+const newTransaction = validate({
+    type: oneOf('expense', 'income'),
+    category: oneOf('food', 'rent', 'transport', 'salary', 'other'),
+    amount: positiveInt,
+    note: optionalString,
+});
 
 transactionRouter.get('/', (req, res) => {
 
@@ -19,8 +27,8 @@ transactionRouter.get('/', (req, res) => {
         return res.status(400).json({message:"Type should be string"})
     }
 
-    if(type!==undefined && type !== 'buy' && type !== 'sell'){
-        return res.status(400).json({message:"Type should be either sell or buy or nothing"})
+    if(type!==undefined && type !== 'expense' && type !== 'income'){
+        return res.status(400).json({message:"Type should be either expense or income or nothing"})
     }
 
     if(!Number.isInteger(limit) || limit<=0 || limit > 100){
@@ -42,4 +50,11 @@ transactionRouter.get('/:id', (req, res) => {
     if (!transaction) return res.status(404).json({ message: 'Transaction not found' });
 
     res.json(transaction);
+});
+
+transactionRouter.post('/', newTransaction, (req, res) => {
+    const { type, category, amount, note } = req.body;
+    const transaction = { id: transactions.length + 1, userId: req.user!.id, type, category, amount, note: note ?? null };
+    transactions.push(transaction);
+    res.status(201).json(transaction);
 });
