@@ -2,6 +2,7 @@ import express, { type Request, type Response, type NextFunction } from 'express
 import path from 'node:path';
 import {healthRouter} from './routes/health.ts'
 import { coinRouter } from './routes/coin.ts';
+import { transactionRouter } from './routes/transaction.ts';
 import { logger } from './middleware/logger.ts';
 import { requestId } from './middleware/requestid.ts';
 import { auth } from './middleware/auth.ts';
@@ -15,6 +16,7 @@ app.use('/health' , healthRouter);
 app.use('/coins', coinRouter);
 app.use('/uploads', express.static(path.join(import.meta.dirname, '../uploads')));
 app.use(auth)
+app.use('/transactions', transactionRouter);
 app.use((err: any, req: Request, res: Response, next: NextFunction) => {
     if (res.headersSent) return next(err);
     if (err.type === 'entity.too.large') return res.status(413).json({ message: 'Request body too large' });
